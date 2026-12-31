@@ -3,115 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vasu GameHub - Play Store</title>
+<title>Vasu GameHub • Official Store</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: #ffffff; color: #1f1f1f; padding-bottom: 85px; }
-
-#authScreen { position: fixed; inset: 0; background: #ffffff; z-index: 2000; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
-.auth-card { width: 100%; max-width: 380px; background: #fff; border: 1px solid #e8eaed; border-radius: 24px; padding: 26px 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); text-align: center; }
-.auth-logo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 22px; font-weight: 800; color: #01875f; margin-bottom: 6px; }
-.auth-sub { font-size: 13px; color: #5f6368; margin-bottom: 16px; }
-.avatar-picker { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
-.av-opt { width: 44px; height: 44px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; border: 2px solid transparent; }
-.av-opt.selected { border-color: #01875f; background: #e6f4ea; transform: scale(1.1); }
-.auth-toggle { display: flex; background: #f1f3f4; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
-.t-btn { flex: 1; padding: 8px; border: none; background: transparent; font-size: 13px; font-weight: 700; color: #5f6368; border-radius: 9px; cursor: pointer; }
-.t-btn.active { background: #fff; color: #01875f; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-.auth-inp { width: 100%; padding: 12px 16px; margin-bottom: 12px; border: 1px solid #dadce0; border-radius: 12px; font-size: 15px; outline: none; }
-.auth-inp:focus { border-color: #01875f; }
-.otp-inp { letter-spacing: 8px; font-size: 20px; font-weight: 800; text-align: center; }
-.auth-btn { width: 100%; background: #01875f; color: #fff; border: none; padding: 13px; border-radius: 24px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px; }
-.auth-btn:active { background: #006b4b; }
-.err-msg { color: #b3261e; font-size: 12px; margin-bottom: 10px; display: none; font-weight: 600; }
-.otp-banner { background: #e6f4ea; border: 1px dashed #01875f; color: #01875f; padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
-.link-txt { color: #01875f; font-size: 13px; font-weight: 600; margin-top: 12px; cursor: pointer; display: inline-block; }
-
-header { position: sticky; top: 0; background: #fff; z-index: 100; padding: 12px 16px 8px; border-bottom: 1px solid #f1f3f4; }
-.top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; color: #1f1f1f; }
-.play-tri { width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 17px solid #01875f; }
-.top-actions { display: flex; align-items: center; gap: 16px; }
-.bell-wrap { position: relative; font-size: 20px; cursor: pointer; }
-.bell-badge { position: absolute; top: -5px; right: -6px; background: #b3261e; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 10px; }
-.profile-pic { width: 34px; height: 34px; border-radius: 50%; background: #e6f4ea; border: 2px solid #01875f; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
-
-#searchBarBox { display: none; margin-bottom: 12px; }
-#searchBarBox input { width: 100%; padding: 10px 16px; border-radius: 24px; border: 1px solid #dadce0; background: #f1f3f4; font-size: 15px; outline: none; }
-
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chip { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; border: 1px solid #dadce0; background: #fff; font-size: 13px; font-weight: 600; color: #444746; white-space: nowrap; cursor: pointer; }
-.chip.active { background: #e6f4ea; border-color: #01875f; color: #01875f; }
-.sale-tag { background: #01875f; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; }
-
-.container { max-width: 850px; margin: 0 auto; padding: 12px 16px; }
-
-.event-card { border-radius: 18px; overflow: hidden; background: #f3f6fc; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; }
-.event-art { height: 150px; background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); position: relative; display: flex; align-items: center; justify-content: center; font-size: 62px; }
-.event-badge { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
-.event-footer { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.event-title { font-size: 16px; font-weight: 700; color: #1f1f1f; margin-bottom: 2px; }
-.event-sub { font-size: 12px; color: #5f6368; }
-.view-btn { background: #d3e3fd; color: #041e49; border: none; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
-
-.sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.sec-head h3 { font-size: 16px; font-weight: 700; color: #1f1f1f; }
-.sec-head span { font-size: 12px; color: #5f6368; }
-
-.app-item { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: 12px; border-bottom: 1px solid #f4f5f7; }
-.app-logo { width: 58px; height: 58px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); cursor: pointer; }
-.app-info { flex: 1; min-width: 0; cursor: pointer; }
-.app-name { font-size: 15px; font-weight: 600; color: #1f1f1f; margin-bottom: 2px; }
-.app-tags { font-size: 12px; color: #5f6368; margin-bottom: 3px; }
-.app-bottom { font-size: 12px; color: #5f6368; display: flex; align-items: center; gap: 8px; }
-.installed-txt { color: #01875f; font-weight: 600; }
-.action-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.play-mini { background: #01875f; color: #fff; border: none; padding: 7px 14px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.dl-mini { background: #e6f4ea; color: #01875f; border: 1px solid #01875f; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.dl-mini:active { background: #01875f; color: #fff; }
-
-.streak-box { margin-top: 22px; background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 16px; padding: 16px; }
-.streak-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-.streak-days { display: flex; justify-content: space-between; margin-top: 12px; }
-.day-pill { width: 34px; height: 34px; border-radius: 50%; background: #e6f4ea; color: #01875f; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.day-pill.done { background: #01875f; color: #fff; }
-
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #f3f6fc; border-top: 1px solid #e0e3e7; display: flex; justify-content: space-around; padding: 8px 0 10px; z-index: 100; }
-.nav-tab { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: #444746; cursor: pointer; width: 20%; }
-.nav-ico { padding: 4px 16px; border-radius: 16px; font-size: 18px; margin-bottom: 2px; }
-.nav-tab.active .nav-ico { background: #c2e7ff; color: #001d35; }
-.nav-tab.active { color: #001d35; font-weight: 700; }
-
-#gameView, #addView, #profileView { display: none; position: fixed; inset: 0; background: #121212; z-index: 999; flex-direction: column; }
-#addView, #profileView { background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
-.g-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #1f1f1f; color: #fff; }
-.exit-btn { background: #b3261e; color: #fff; border: none; padding: 7px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; }
-.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; padding: 10px; }
-canvas { background: #1e1e26; border-radius: 14px; border: 2px solid #333; max-width: 100%; touch-action: manipulation; }
-.hud { font-size: 20px; font-weight: 700; color: #4caf50; margin-bottom: 10px; }
-.modal-box { background: #fff; width: 90%; max-width: 380px; padding: 22px; border-radius: 18px; text-align: center; }
-.modal-box input, .modal-box select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #dadce0; border-radius: 10px; }
-iframe { width: 100%; height: 100%; border: none; display: none; background: #fff; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f1f5f9;padding-bottom:84px;background-image:radial-gradient(circle at 15% 10%,rgba(0,230,118,0.08),transparent 35%),radial-gradient(circle at 85% 20%,rgba(59,130,246,0.1),transparent 40%)}
+#auth{position:fixed;inset:0;background:radial-gradient(circle at top,#111c33,#070a12);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:390px;background:rgba(17,24,39,0.92);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:center}
+.brand-box{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+.brand-name{font-size:23px;font-weight:800;background:linear-gradient(90deg,#ffffff,#00e676);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:13px;color:#94a3b8;margin-bottom:18px}
+.tog{display:flex;background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:4px;margin-bottom:14px}
+.tb{flex:1;padding:9px;border:0;background:transparent;font-size:13px;font-weight:700;color:#94a3b8;border-radius:9px;cursor:pointer}
+.tb.on{background:linear-gradient(135deg,#00c853,#009624);color:#fff}
+.inp{width:100%;padding:13px 16px;margin-bottom:12px;background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:12px;font-size:15px;color:#fff;outline:none;display:block}
+.inp:focus{border-color:#00e676}
+.btn{width:100%;background:linear-gradient(135deg,#00e676,#00b0ff);color:#051014;border:0;padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px}
+.err{color:#ff5252;font-size:12px;margin-bottom:10px;font-weight:600;display:none}
+.otp-box{background:rgba(0,230,118,0.12);border:1px dashed #00e676;color:#00e676;padding:11px;border-radius:12px;font-size:14px;font-weight:700;margin-bottom:14px}
+header{position:sticky;top:0;background:rgba(9,13,22,0.9);backdrop-filter:blur(14px);z-index:100;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.h-brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#fff}
+.dp{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00e676,#00b0ff);color:#061018;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+#sBox{display:none;margin-bottom:10px}
+#sBox input{width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:#111827;color:#fff;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:7px 15px;border-radius:10px;background:#111827;border:1px solid rgba(255,255,255,0.08);font-size:13px;font-weight:600;color:#94a3b8;white-space:nowrap;cursor:pointer}
+.chip.on{background:rgba(0,230,118,0.15);border-color:#00e676;color:#00e676}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px}
+.banner{border-radius:20px;overflow:hidden;background:#131c31;border:1px solid rgba(255,255,255,0.1);margin-bottom:22px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.b-art{height:145px;background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);display:flex;align-items:center;justify-content:center;position:relative}
+.b-tag{position:absolute;top:12px;left:12px;background:rgba(0,230,118,0.2);border:1px solid #00e676;color:#00e676;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px}
+.b-ft{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#111827}
+.sec-lbl{font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.item{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:10px;background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:16px}
+.ico{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;cursor:pointer;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,0.1)}
+.info{flex:1;min-width:0;cursor:pointer}
+.p-btn{background:linear-gradient(135deg,#00e676,#00c853);color:#051014;border:0;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.d-btn{background:#1e293b;color:#00e676;border:1px solid rgba(0,230,118,0.4);width:34px;height:34px;border-radius:10px;font-weight:700;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-around;padding:10px 0;z-index:100}
+.nt{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:#64748b;cursor:pointer;gap:3px}
+.nt.on{color:#00e676}
+#gView,#aView,#pView{display:none;position:fixed;inset:0;background:#070a12;z-index:999;flex-direction:column}
+#aView,#pView{background:rgba(0,0,0,0.85);justify-content:center;align-items:center;padding:20px}
+.g-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;border-bottom:1px solid rgba(255,255,255,0.08);color:#fff}
+.ex{background:#ef4444;color:#fff;border:0;padding:7px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+.stg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+canvas{background:#0f172a;border-radius:16px;border:2px solid #1e293b;max-width:100%}
+iframe{width:100%;height:100%;border:0;display:none;background:#fff}
 </style>
 </head>
 <body>
 
-<div id="authScreen">
-<div class="auth-card">
-<div class="auth-logo"><div class="play-tri"></div> Vasu GameHub</div>
+<div id="auth">
+<div class="card">
+<div class="brand-box">
+<svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#00e676"/><stop offset="100%" stop-color="#00b0ff"/></linearGradient></defs>
+<rect width="40" height="40" rx="11" fill="url(#g1)"/>
+<path d="M15 12L29 20L15 28V12Z" fill="#070a12"/>
+</svg>
+<div class="brand-name">Vasu GameHub</div>
+</div>
 
-<div id="step1Box">
-<div class="auth-sub">आगे बढ़ने के लिए Mobile Number या Gmail से OTP प्राप्त करें</div>
-<div class="avatar-picker">
-<div class="av-opt selected" onclick="pickAv('😎', this)">😎</div>
-<div class="av-opt" onclick="pickAv('👾', this)">👾</div>
-<div class="av-opt" onclick="pickAv('🦁', this)">🦁</div>
-<div class="av-opt" onclick="pickAv('🚀', this)">🚀</div>
+<div id="s1">
+<div class="sub">प्रो गेमिंग स्टोर में प्रवेश के लिए OTP वेरिफाई करें</div>
+<div class="tog">
+<button class="tb on" id="tP" onclick="setM('p')">Mobile Number</button>
+<button class="tb" id="tG" onclick="setM('g')">Gmail ID</button>
 </div>
-<div class="auth-toggle">
-<button class="t-btn active" id="btnPhone" onclick="switchMode('phone')">📱 Mobile Number</button>
-<button class="t-btn" id="btnGmail" onclick="switchMode('gmail')">📧 Gmail ID</button>
+<input type="text" id="rName" class="inp" placeholder="आपका नाम (उदा. Vasu)">
+<input type="tel" id="rCon" class="inp" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर">
+<div class="err" id="e1"></div>
+<button class="btn" onclick="goOtp()">Send OTP →</button>
 </div>
-<input type="text" id="regName" class="auth-inp" placeholder="आपका पूरा नाम (जैसे: Vasu)">
+
+<div id="s2" style="display:none">
+<div class="sub" id="oTo">OTP भेजा गया है</div>
+<div class="otp-box" id="oShow">OTP: 0000</div>
+<input type="tel" id="oInp" class="inp" maxlength="4" style="text-align:center;font-size:22px;letter-spacing:10px;font-weight:800" placeholder="••••">
+<div class="err" id="e2"></div>
+<button class="btn" onclick="chkOtp()">Verify & Enter Store ✓</button>
+<div style="color:#00e676;font-size:13px;font-weight:600;margin-top:14px;cursor:pointer" onclick="bStep()">← नंबर / Gmail बदलें</div>
+</div>
+</div>
+</div>
+
+<header>
+<div class="top">
+<div class="h-brand">
+<svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+<rect width="40" height="40" rx="10" fill="url(#g1)"/>
+<path d="M15 12L29 20L15 28V12Z" fill="#070a12"/>
+</svg>
+<span>Vasu GameHub</span>
+</div>
+<div class="dp" id="topAv" onclick="openP()">V</div>
+</div>
+<div id="sBox"><input type="text" id="qInp" placeholder="गेम का नाम सर्च करें..." onkeyup="draw()"></div>
+<div class="chips">
+<div class="chip on" onclick="fCat('All',this)">Featured</div>
+<div class="chip" onclick="fCat('Racing',this)">Racing</div>
+<div class="chip" onclick="fCat('Action',this)">Action</div>
+<div class="chip" onclick="fCat('Arcade',this)">Arcade</div>
+</div>
+</header>
+
+<div class="wrap">
+<div class="banner" onclick="play('car')">
+<div class="b-art">
+<span class="b-tag">EDITOR'S CHOICE</span>
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+</div>
+<div class="b-ft">
+<div><div style="font-weight:700;font-size:16px" id="wTxt">Welcome to Vasu GameHub</div><div style="font-size:12px;color:#94a3b8;margin-top:2px">Neon Car Dodge • हाई-स्पीड आर्केड रेसिंग</div></div>
+<button class="p-btn">PLAY</button>
+</div>
+</div>
+<div class="sec-lbl"><span>All Games</span><span style="font-size:12px;color:#64748b">Instant Play & Download</span></div>
+<div id="list"></div>
+</div>
+
+<div class="nav">
+<div class="nt on" onclick="nav('g',this)">🎮<span>Games</span></div>
+<div class="nt" onclick="nav('s',this)">🔍<span>Search</span></div>
+<div class="nt" onclick="nav('a',this)">➕<span>Add Game</span></div>
+<div class="nt" onclick="nav('y',this)">👤<span>Profile</span></div>
+</div>
+
+<div id="pView"><div class="card">
+<div class="dp" id="pAv" style="width:56px;height:56px;font-size:22px;margin:0 auto 10px">V</div>
+<h3 id="pNm" style="margin-bottom:4px;color:#fff">Player</h3>
+<p id="pCn" style="font-size:13px;color:#94a3b8;margin-bottom:18px"></p>
+<div style="display:flex;gap:10px;justify-content:center">
+<button class="ex" style="background:#1e293b;color:#fff" onclick="document.getElementById('pView').style.display='none'">Close</button>
+<button class="ex" onclick="out()">Logout</button>
+</div>
+</div></div>
+
+<div id="aView"><div class="card" style="text-align:left">
 
