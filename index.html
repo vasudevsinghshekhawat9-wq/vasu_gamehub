@@ -50,21 +50,21 @@ iframe { width: 100%; height: 100%; border: 0; display: none; background: #fff; 
 <div id="s1">
 <div class="sub">स्टोर खोलने के लिए OTP प्राप्त करें</div>
 <div class="tog">
-<button type="button" class="tb on" id="btnMob">Mobile</button>
-<button type="button" class="tb" id="btnMail">Gmail</button>
+<button type="button" class="tb on" onclick="setM('p')">Mobile</button>
+<button type="button" class="tb" onclick="setM('g')">Gmail</button>
 </div>
 <input type="text" id="rName" class="inp" placeholder="आपका नाम (जैसे: Vasu)">
 <input type="tel" id="rCon" class="inp" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर">
 <div class="err" id="e1"></div>
-<button type="button" class="btn" id="btnOtp">Send OTP →</button>
+<button type="button" class="btn" onclick="goOtp()">Send OTP →</button>
 </div>
 <div id="s2" style="display:none">
 <div class="sub" id="oTo">OTP भेजा गया</div>
 <div class="otp" id="oShow">OTP: 0000</div>
 <input type="tel" id="oInp" class="inp" maxlength="4" style="text-align:center;font-size:20px;letter-spacing:8px" placeholder="••••">
 <div class="err" id="e2"></div>
-<button type="button" class="btn" id="btnVer">Verify & Open ✓</button>
-<div style="color:#00e676;font-size:13px;margin-top:12px;cursor:pointer" id="btnChg">← नंबर बदलें</div>
+<button type="button" class="btn" onclick="chkOtp()">Verify & Open ✓</button>
+<div style="color:#00e676;font-size:13px;margin-top:12px;cursor:pointer" onclick="bStep()">← नंबर बदलें</div>
 </div>
 </div>
 </div>
@@ -72,19 +72,19 @@ iframe { width: 100%; height: 100%; border: 0; display: none; background: #fff; 
 <header>
 <div class="top">
 <div style="font-weight:800;font-size:18px;color:#00e676">▶ Vasu GameHub</div>
-<div class="dp" id="topAv">V</div>
+<div class="dp" id="topAv" onclick="openP()">V</div>
 </div>
-<input type="text" id="qInp" class="inp" style="display:none;margin-bottom:8px" placeholder="गेम सर्च करें...">
+<input type="text" id="qInp" class="inp" style="display:none;margin-bottom:8px" placeholder="गेम सर्च करें..." onkeyup="draw()">
 <div class="chips">
-<div class="chip on" data-c="All">All Games</div>
-<div class="chip" data-c="Racing">Racing</div>
-<div class="chip" data-c="Action">Action</div>
-<div class="chip" data-c="Arcade">Arcade</div>
+<div class="chip on" onclick="fCat('All',this)">All Games</div>
+<div class="chip" onclick="fCat('Racing',this)">Racing</div>
+<div class="chip" onclick="fCat('Action',this)">Action</div>
+<div class="chip" onclick="fCat('Arcade',this)">Arcade</div>
 </div>
 </header>
 
 <div class="wrap">
-<div class="banner" id="banPlay">
+<div class="banner" onclick="play('car')">
 <div>
 <div style="font-weight:800;font-size:16px" id="wTxt">Welcome to Vasu GameHub</div>
 <div style="font-size:12px;color:#94a3b8">Neon Car Dodge • Tap to Play</div>
@@ -95,105 +95,60 @@ iframe { width: 100%; height: 100%; border: 0; display: none; background: #fff; 
 </div>
 
 <div class="nav">
-<div class="nt on" data-n="g">🎮 Games</div>
-<div class="nt" data-n="s">🔍 Search</div>
-<div class="nt" data-n="a">➕ Add</div>
-<div class="nt" data-n="y">👤 Profile</div>
+<div class="nt on" onclick="nav('g',this)">🎮 Games</div>
+<div class="nt" onclick="nav('s',this)">🔍 Search</div>
+<div class="nt" onclick="nav('a',this)">➕ Add</div>
+<div class="nt" onclick="nav('y',this)">👤 Profile</div>
 </div>
 
-<div id="pView">
-<div class="card">
+<div id="pView"><div class="card">
 <h3 id="pNm">Player</h3>
 <p id="pCn" style="font-size:13px;color:#94a3b8;margin:8px 0 16px"></p>
-<button type="button" class="ex" style="background:#334155;margin-right:8px" id="clsP">Close</button>
-<button type="button" class="ex" id="outBtn">Logout</button>
-</div>
-</div>
+<button type="button" class="ex" style="background:#334155;margin-right:8px" onclick="document.getElementById('pView').style.display='none'">Close</button>
+<button type="button" class="ex" onclick="out()">Logout</button>
+</div></div>
 
-<div id="aView">
-<div class="card" style="text-align:left">
+<div id="aView"><div class="card" style="text-align:left">
 <h3 style="color:#00e676;margin-bottom:10px">नया गेम जोड़ें</h3>
 <input type="text" id="gNm" class="inp" placeholder="गेम का नाम">
-<select id="gCt" class="inp">
-<option value="Action">Action</option>
-<option value="Racing">Racing</option>
-<option value="Arcade">Arcade</option>
-</select>
+<select id="gCt" class="inp"><option>Action</option><option>Racing</option><option>Arcade</option></select>
 <input type="text" id="gUr" class="inp" placeholder="गेम फाइल या लिंक">
-<button type="button" class="ex" style="background:#334155;margin-right:8px" id="clsA">Cancel</button>
-<button type="button" class="p-btn" id="savG">Save</button>
-</div>
-</div>
+<button type="button" class="ex" style="background:#334155;margin-right:8px" onclick="document.getElementById('aView').style.display='none'">Cancel</button>
+<button type="button" class="p-btn" onclick="addG()">Save</button>
+</div></div>
 
 <div id="gView">
-<div class="g-top">
-<span id="gTit">Game</span>
-<button type="button" class="ex" id="clsG">✕ Exit</button>
-</div>
-<div class="stg" id="stgBox">
-<div id="hud" style="color:#00e676;font-weight:800;margin-bottom:8px">Score: 0</div>
-<canvas id="cv" width="320" height="420"></canvas>
-<p id="hnt" style="font-size:12px;color:#94a3b8;margin-top:8px">टैप करके खेलें</p>
-</div>
+<div class="g-top"><span id="gTit">Game</span><button type="button" class="ex" onclick="clsG()">✕ Exit</button></div>
+<div class="stg" id="stgBox"><div id="hud" style="color:#00e676;font-weight:800;margin-bottom:8px">Score: 0</div><canvas id="cv" width="320" height="420"></canvas><p id="hnt" style="font-size:12px;color:#94a3b8;margin-top:8px">टैप करके खेलें</p></div>
 <iframe id="wFr"></iframe>
 </div>
 
 <script>
-window.onload = function() {
-  var md = 'p';
-  var otp = '';
-  var tmp = null;
-  var usr = null;
-  try { usr = JSON.parse(localStorage.getItem('vUsr') || 'null'); } catch (e) {}
-
-  document.getElementById('btnMob').onclick = function() {
-    md = 'p';
-    var i = document.getElementById('rCon');
-    document.getElementById('e1').style.display = 'none';
-    i.value = '';
-    document.getElementById('btnMob').classList.add('on');
-    document.getElementById('btnMail').classList.remove('on');
-    i.type = 'tel';
-    i.maxLength = 10;
-    i.placeholder = '10-अंकों का मोबाइल नंबर';
-  };
-
-  document.getElementById('btnMail').onclick = function() {
-    md = 'g';
-    var i = document.getElementById('rCon');
-    document.getElementById('e1').style.display = 'none';
-    i.value = '';
-    document.getElementById('btnMail').classList.add('on');
-    document.getElementById('btnMob').classList.remove('on');
-    i.type = 'email';
-    i.removeAttribute('maxlength');
-    i.placeholder = 'आपकी Gmail ID (example@gmail.com)';
-  };
-
-  document.getElementById('btnOtp').onclick = function() {
-    var n = document.getElementById('rName').value.trim();
-    var c = document.getElementById('rCon').value.trim();
-    var e = document.getElementById('e1');
-    e.style.display = 'none';
-    if (n.length < 2) {
-      e.innerText = 'कृपया अपना सही नाम लिखें!';
-      e.style.display = 'block';
-      return;
-    }
-    if (md === 'p' && !/^[6-9]\d{9}$/.test(c)) {
-      e.innerText = 'सही 10-अंकों का मोबाइल नंबर डालें!';
-      e.style.display = 'block';
-      return;
-    }
-    if (md === 'g' && !/^[^\s@]+@gmail\.com$/i.test(c)) {
-      e.innerText = 'सही @gmail.com आईडी डालें!';
-      e.style.display = 'block';
-      return;
-    }
-    var fc = md === 'p' ? '+91 ' + c : c.toLowerCase();
-    otp = String(Math.floor(1000 + Math.random() * 9000));
-    tmp = { n: n, c: fc };
-    document.getElementById('s1').style.display = 'none';
-    document.getElementById('s2').style.display = 'block';
-    document.getElementById('oTo').innerText = fc + ' पर OTP भेजा गया';
+var md='p',otp='',tmp=null,usr=JSON.parse(localStorage.getItem('vUsr')||'null');
+function setM(m){
+  md=m;var i=document.getElementById('rCon');document.getElementById('e1').style.display='none';i.value='';
+  var tbs=document.querySelectorAll('.tb');tbs[0].classList.toggle('on',m==='p');tbs[1].classList.toggle('on',m==='g');
+  if(m==='p'){i.type='tel';i.maxLength=10;i.placeholder='10-अंकों का मोबाइल नंबर';}
+  else{i.type='email';i.removeAttribute('maxlength');i.placeholder='आपकी Gmail ID (example@gmail.com)';}
+}
+function goOtp(){
+  var n=document.getElementById('rName').value.trim(),c=document.getElementById('rCon').value.trim(),e=document.getElementById('e1');
+  e.style.display='none';
+  if(n.length<2){e.innerText='कृपया सही नाम लिखें!';e.style.display='block';return;}
+  if(md==='p'&&!/^[6-9]\d{9}$/.test(c)){e.innerText='10-अंकों का सही नंबर डालें!';e.style.display='block';return;}
+  if(md==='g'&&!/^[^\s@]+@gmail\.com$/i.test(c)){e.innerText='सही @gmail.com आईडी डालें!';e.style.display='block';return;}
+  var fc=md==='p'?'+91 '+c:c.toLowerCase();
+  otp=String(Math.floor(1000+Math.random()*9000));
+  tmp={n:n,c:fc};
+  document.getElementById('s1').style.display='none';
+  document.getElementById('s2').style.display='block';
+  document.getElementById('oTo').innerText=fc+' पर OTP भेजा गया';
+  document.getElementById('oShow').innerText='📩 आपका OTP है: '+otp;
+}
+function bStep(){document.getElementById('s2').style.display='none';document.getElementById('s1').style.display='block';}
+function chkOtp(){
+  if(document.getElementById('oInp').value.trim()!==otp){var e=document.getElementById('e2');e.innerText='गलत OTP!';e.style.display='block';return;}
+  usr=tmp;localStorage.setItem('vUsr',JSON.stringify(usr));init();
+}
+function init(){
 
