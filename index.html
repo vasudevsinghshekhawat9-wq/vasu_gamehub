@@ -1,57 +1,44 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vasu GameHub • Official Store</title>
+<title>Vasu GameHub</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#090d16;color:#f1f5f9;padding-bottom:84px;background-image:radial-gradient(circle at 15% 10%,rgba(0,230,118,0.08),transparent 35%),radial-gradient(circle at 85% 20%,rgba(59,130,246,0.1),transparent 40%)}
-#auth{position:fixed;inset:0;background:radial-gradient(circle at top,#111c33,#070a12);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:390px;background:#111827;border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:center}
-.brand-box{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
-.brand-name{font-size:23px;font-weight:800;background:linear-gradient(90deg,#ffffff,#00e676);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:13px;color:#94a3b8;margin-bottom:18px}
-.tog{display:flex;background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:4px;margin-bottom:14px}
-.tb{flex:1;padding:9px;border:0;background:transparent;font-size:13px;font-weight:700;color:#94a3b8;border-radius:9px;cursor:pointer}
-.tb.on{background:linear-gradient(135deg,#00c853,#009624);color:#fff}
-.inp{width:100%;padding:13px 16px;margin-bottom:12px;background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:12px;font-size:15px;color:#fff;outline:none;display:block}
-.inp:focus{border-color:#00e676}
-.btn{width:100%;background:linear-gradient(135deg,#00e676,#00b0ff);color:#051014;border:0;padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px}
-.btn:active{transform:scale(0.98)}
-.err{color:#ff5252;font-size:12px;margin-bottom:10px;font-weight:600;display:none}
-.otp-box{background:rgba(0,230,118,0.15);border:1px dashed #00e676;color:#00e676;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-bottom:14px}
-header{position:sticky;top:0;background:rgba(9,13,22,0.92);backdrop-filter:blur(14px);z-index:100;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.h-brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#fff}
-.dp{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00e676,#00b0ff);color:#061018;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
-#sBox{display:none;margin-bottom:10px}
-#sBox input{width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:#111827;color:#fff;outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{padding:7px 15px;border-radius:10px;background:#111827;border:1px solid rgba(255,255,255,0.08);font-size:13px;font-weight:600;color:#94a3b8;white-space:nowrap;cursor:pointer}
-.chip.on{background:rgba(0,230,118,0.15);border-color:#00e676;color:#00e676}
-.wrap{max-width:860px;margin:0 auto;padding:14px 16px}
-.banner{border-radius:20px;overflow:hidden;background:#131c31;border:1px solid rgba(255,255,255,0.1);margin-bottom:22px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
-.b-art{height:145px;background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);display:flex;align-items:center;justify-content:center;position:relative}
-.b-tag{position:absolute;top:12px;left:12px;background:rgba(0,230,118,0.2);border:1px solid #00e676;color:#00e676;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px}
-.b-ft{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#111827}
-.sec-lbl{font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.item{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:10px;background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:16px}
-.ico{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;cursor:pointer;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,0.1)}
-.info{flex:1;min-width:0;cursor:pointer}
-.p-btn{background:linear-gradient(135deg,#00e676,#00c853);color:#051014;border:0;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
-.d-btn{background:#1e293b;color:#00e676;border:1px solid rgba(0,230,118,0.4);width:34px;height:34px;border-radius:10px;font-weight:700;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-around;padding:10px 0;z-index:100}
-.nt{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:#64748b;cursor:pointer;gap:3px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#090d16;color:#f1f5f9;padding-bottom:80px}
+#auth{position:fixed;inset:0;background:#070a12;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:380px;background:#111827;border:1px solid #1e293b;border-radius:22px;padding:26px 20px;text-align:center}
+.logo{font-size:22px;font-weight:800;color:#00e676;margin-bottom:6px}
+.sub{font-size:13px;color:#94a3b8;margin-bottom:16px}
+.tog{display:flex;background:#0f172a;border-radius:10px;padding:4px;margin-bottom:14px}
+.tb{flex:1;padding:8px;border:0;background:transparent;font-size:13px;font-weight:700;color:#94a3b8;border-radius:8px;cursor:pointer}
+.tb.on{background:#00c853;color:#fff}
+.inp{width:100%;padding:12px 14px;margin-bottom:12px;background:#0f172a;border:1px solid #334155;border-radius:12px;font-size:15px;color:#fff;outline:none}
+.btn{width:100%;background:linear-gradient(90deg,#00e676,#00b0ff);color:#051014;border:0;padding:13px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.err{color:#ff5252;font-size:12px;margin-bottom:10px;display:none}
+.otp{background:rgba(0,230,118,0.15);border:1px dashed #00e676;color:#00e676;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-bottom:12px}
+header{position:sticky;top:0;background:#090d16;z-index:100;padding:12px 16px;border-bottom:1px solid #1e293b}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dp{width:34px;height:34px;border-radius:50%;background:#00e676;color:#051014;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto}
+.chip{padding:6px 14px;border-radius:10px;background:#111827;border:1px solid #1e293b;font-size:13px;color:#94a3b8;cursor:pointer}
+.chip.on{border-color:#00e676;color:#00e676}
+.wrap{max-width:800px;margin:0 auto;padding:14px}
+.banner{border-radius:18px;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);padding:20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.item{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;background:#111827;border:1px solid #1e293b;border-radius:14px}
+.ico{width:50px;height:50px;border-radius:12px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.p-btn{background:#00e676;color:#051014;border:0;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.d-btn{background:#1e293b;color:#00e676;border:1px solid #00e676;width:32px;height:32px;border-radius:10px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:10px 0;z-index:100}
+.nt{font-size:12px;color:#94a3b8;cursor:pointer;text-align:center}
 .nt.on{color:#00e676}
 #gView,#aView,#pView{display:none;position:fixed;inset:0;background:#070a12;z-index:999;flex-direction:column}
 #aView,#pView{background:rgba(0,0,0,0.85);justify-content:center;align-items:center;padding:20px}
-.g-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;border-bottom:1px solid rgba(255,255,255,0.08);color:#fff}
-.ex{background:#ef4444;color:#fff;border:0;padding:7px 16px;border-radius:10px;font-weight:700;cursor:pointer}
-.stg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-canvas{background:#0f172a;border-radius:16px;border:2px solid #1e293b;max-width:100%}
+.g-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827}
+.ex{background:#ef4444;color:#fff;border:0;padding:6px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+.stg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+canvas{background:#0f172a;border-radius:14px;border:2px solid #1e293b;max-width:100%}
 iframe{width:100%;height:100%;border:0;display:none;background:#fff}
 </style>
 </head>
@@ -59,90 +46,114 @@ iframe{width:100%;height:100%;border:0;display:none;background:#fff}
 
 <div id="auth">
 <div class="card">
-<div class="brand-box">
-<svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#00e676"/><stop offset="100%" stop-color="#00b0ff"/></linearGradient></defs>
-<rect width="40" height="40" rx="11" fill="url(#g1)"/>
-<path d="M15 12L29 20L15 28V12Z" fill="#070a12"/>
-</svg>
-<div class="brand-name">Vasu GameHub</div>
-</div>
-
+<div class="logo">▶ Vasu GameHub</div>
 <div id="s1">
-<div class="sub">प्रो गेमिंग स्टोर में प्रवेश के लिए OTP वेरिफाई करें</div>
+<div class="sub">स्टोर खोलने के लिए OTP प्राप्त करें</div>
 <div class="tog">
-<button type="button" class="tb on" id="tP">Mobile Number</button>
-<button type="button" class="tb" id="tG">Gmail ID</button>
+<button type="button" class="tb on" onclick="setM('p')">Mobile</button>
+<button type="button" class="tb" onclick="setM('g')">Gmail</button>
 </div>
-<input type="text" id="rName" class="inp" placeholder="आपका नाम (उदा. Vasu)">
+<input type="text" id="rName" class="inp" placeholder="आपका नाम (जैसे: Vasu)">
 <input type="tel" id="rCon" class="inp" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर">
 <div class="err" id="e1"></div>
-<button type="button" class="btn" id="btnSend">Send OTP →</button>
+<button type="button" class="btn" onclick="goOtp()">Send OTP →</button>
 </div>
-
 <div id="s2" style="display:none">
-<div class="sub" id="oTo">OTP भेजा गया है</div>
-<div class="otp-box" id="oShow">OTP: 0000</div>
-<input type="tel" id="oInp" class="inp" maxlength="4" style="text-align:center;font-size:22px;letter-spacing:10px;font-weight:800" placeholder="••••">
+<div class="sub" id="oTo">OTP भेजा गया</div>
+<div class="otp" id="oShow">OTP: 0000</div>
+<input type="tel" id="oInp" class="inp" maxlength="4" style="text-align:center;font-size:20px;letter-spacing:8px" placeholder="••••">
 <div class="err" id="e2"></div>
-<button type="button" class="btn" id="btnVerify">Verify & Enter Store ✓</button>
-<div style="color:#00e676;font-size:13px;font-weight:600;margin-top:14px;cursor:pointer" id="btnBack">← नंबर / Gmail बदलें</div>
+<button type="button" class="btn" onclick="chkOtp()">Verify & Open ✓</button>
+<div style="color:#00e676;font-size:13px;margin-top:12px;cursor:pointer" onclick="bStep()">← नंबर बदलें</div>
 </div>
 </div>
 </div>
 
 <header>
 <div class="top">
-<div class="h-brand">
-<svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-<rect width="40" height="40" rx="10" fill="url(#g1)"/>
-<path d="M15 12L29 20L15 28V12Z" fill="#070a12"/>
-</svg>
-<span>Vasu GameHub</span>
+<div style="font-weight:800;font-size:18px;color:#00e676">▶ Vasu GameHub</div>
+<div class="dp" id="topAv" onclick="openP()">V</div>
 </div>
-<div class="dp" id="topAv">V</div>
-</div>
-<div id="sBox"><input type="text" id="qInp" placeholder="गेम का नाम सर्च करें..."></div>
+<input type="text" id="qInp" class="inp" style="display:none;margin-bottom:8px" placeholder="गेम सर्च करें..." onkeyup="draw()">
 <div class="chips">
-<div class="chip on" data-cat="All">Featured</div>
-<div class="chip" data-cat="Racing">Racing</div>
-<div class="chip" data-cat="Action">Action</div>
-<div class="chip" data-cat="Arcade">Arcade</div>
+<div class="chip on" onclick="fCat('All',this)">All Games</div>
+<div class="chip" onclick="fCat('Racing',this)">Racing</div>
+<div class="chip" onclick="fCat('Action',this)">Action</div>
+<div class="chip" onclick="fCat('Arcade',this)">Arcade</div>
 </div>
 </header>
 
 <div class="wrap">
-<div class="banner" id="bannerPlay">
-<div class="b-art">
-<span class="b-tag">EDITOR'S CHOICE</span>
-<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-</div>
-<div class="b-ft">
-<div><div style="font-weight:700;font-size:16px" id="wTxt">Welcome to Vasu GameHub</div><div style="font-size:12px;color:#94a3b8;margin-top:2px">Neon Car Dodge • हाई-स्पीड आर्केड रेसिंग</div></div>
+<div class="banner" onclick="play('car')">
+<div><div style="font-weight:800;font-size:16px" id="wTxt">Welcome to Vasu GameHub</div><div style="font-size:12px;color:#94a3b8">Neon Car Dodge • Tap to Play</div></div>
 <button type="button" class="p-btn">PLAY</button>
 </div>
-</div>
-<div class="sec-lbl"><span>All Games</span><span style="font-size:12px;color:#64748b">Instant Play & Download</span></div>
 <div id="list"></div>
 </div>
 
 <div class="nav">
-<div class="nt on" data-nav="g">🎮<span>Games</span></div>
-<div class="nt" data-nav="s">🔍<span>Search</span></div>
-<div class="nt" data-nav="a">➕<span>Add Game</span></div>
-<div class="nt" data-nav="y">👤<span>Profile</span></div>
+<div class="nt on" onclick="nav('g',this)">🎮 Games</div>
+<div class="nt" onclick="nav('s',this)">🔍 Search</div>
+<div class="nt" onclick="nav('a',this)">➕ Add</div>
+<div class="nt" onclick="nav('y',this)">👤 Profile</div>
 </div>
 
 <div id="pView"><div class="card">
-<div class="dp" id="pAv" style="width:56px;height:56px;font-size:22px;margin:0 auto 10px">V</div>
-<h3 id="pNm" style="margin-bottom:4px;color:#fff">Player</h3>
-<p id="pCn" style="font-size:13px;color:#94a3b8;margin-bottom:18px"></p>
-<div style="display:flex;gap:10px;justify-content:center">
-<button type="button" class="ex" style="background:#1e293b;color:#fff" id="btnCloseP">Close</button>
-<button type="button" class="ex" id="btnLogout">Logout</button>
-</div>
+<h3 id="pNm">Player</h3>
+<p id="pCn" style="font-size:13px;color:#94a3b8;margin:8px 0 16px"></p>
+<button type="button" class="ex" style="background:#334155;margin-right:8px" onclick="document.getElementById('pView').style.display='none'">Close</button>
+<button type="button" class="ex" onclick="out()">Logout</button>
 </div></div>
 
 <div id="aView"><div class="card" style="text-align:left">
-<h3 style="color:#00e676;margin-bottom:12px">नया गेम स्टोर में जोड़ें</h3>
+<h3 style="color:#00e676;margin-bottom:10px">नया गेम जोड़ें</h3>
 <input type="text" id="gNm" class="inp" placeholder="गेम का नाम">
+<select id="gCt" class="inp"><option>Action</option><option>Racing</option><option>Arcade</option></select>
+<input type="text" id="gUr" class="inp" placeholder="गेम फाइल या लिंक">
+<button type="button" class="ex" style="background:#334155;margin-right:8px" onclick="document.getElementById('aView').style.display='none'">Cancel</button>
+<button type="button" class="p-btn" onclick="addG()">Save</button>
+</div></div>
+
+<div id="gView">
+<div class="g-top"><span id="gTit">Game</span><button type="button" class="ex" onclick="clsG()">✕ Exit</button></div>
+<div class="stg" id="stgBox"><div id="hud" style="color:#00e676;font-weight:800;margin-bottom:8px">Score: 0</div><canvas id="cv" width="320" height="420"></canvas><p id="hnt" style="font-size:12px;color:#94a3b8;margin-top:8px">टैप करके खेलें</p></div>
+<iframe id="wFr"></iframe>
+</div>
+
+<script>
+var md='p',otp='',tmp=null,usr=JSON.parse(localStorage.getItem('vUsr')||'null');
+function setM(m){
+  md=m;var i=document.getElementById('rCon');document.getElementById('e1').style.display='none';i.value='';
+  var tbs=document.querySelectorAll('.tb');tbs[0].classList.toggle('on',m==='p');tbs[1].classList.toggle('on',m==='g');
+  if(m==='p'){i.type='tel';i.maxLength=10;i.placeholder='10-अंकों का मोबाइल नंबर';}
+  else{i.type='email';i.removeAttribute('maxlength');i.placeholder='आपकी Gmail ID (example@gmail.com)';}
+}
+function goOtp(){
+  var n=document.getElementById('rName').value.trim(),c=document.getElementById('rCon').value.trim(),e=document.getElementById('e1');
+  e.style.display='none';
+  if(n.length<2){e.innerText='कृपया सही नाम लिखें!';e.style.display='block';return;}
+  if(md==='p'&&!/^[6-9]\d{9}$/.test(c)){e.innerText='10-अंकों का सही नंबर डालें!';e.style.display='block';return;}
+  if(md==='g'&&!/^[^\s@]+@gmail\.com$/i.test(c)){e.innerText='सही @gmail.com आईडी डालें!';e.style.display='block';return;}
+  var fc=md==='p'?'+91 '+c:c.toLowerCase();
+  otp=String(Math.floor(1000+Math.random()*9000));
+  tmp={n:n,c:fc};
+  document.getElementById('s1').style.display='none';
+  document.getElementById('s2').style.display='block';
+  document.getElementById('oTo').innerText=fc+' पर OTP भेजा गया';
+  document.getElementById('oShow').innerText='📩 आपका OTP है: '+otp;
+}
+function bStep(){document.getElementById('s2').style.display='none';document.getElementById('s1').style.display='block';}
+function chkOtp(){
+  if(document.getElementById('oInp').value.trim()!==otp){var e=document.getElementById('e2');e.innerText='गलत OTP!';e.style.display='block';return;}
+  usr=tmp;localStorage.setItem('vUsr',JSON.stringify(usr));init();
+}
+function init(){
+  if(usr){document.getElementById('auth').style.display='none';document.getElementById('topAv').innerText=usr.n[0].toUpperCase();document.getElementById('wTxt').innerText='Welcome, '+usr.n;}
+  else{bStep();document.getElementById('auth').style.display='flex';}
+}
+function openP(){document.getElementById('pNm').innerText=usr.n;document.getElementById('pCn').innerText=usr.c+' • Verified';document.getElementById('pView').style.display='flex';}
+function out(){localStorage.removeItem('vUsr');usr=null;document.getElementById('pView').style.display='none';init();}
+
+var base=[
+
+
