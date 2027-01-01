@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VASU HORROR HOUSE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#08070d;color:#fff;font:15px Arial}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}#top{padding:16px;display:flex;justify-content:space-between;gap:12px}#title{font-weight:900;letter-spacing:2px;color:#d6a2ff}#task{background:#120d1dcc;border:1px solid #8b55aa;padding:10px 14px;border-radius:10px}#hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#100c18dd;border:1px solid #75518b;border-radius:12px;padding:12px 18px;text-align:center;max-width:90vw}#start{pointer-events:auto;position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#251633dd,#05040aee);text-align:center;padding:22px}#panel{max-width:520px;background:#130e1d;border:1px solid #8c58ad;border-radius:18px;padding:28px;box-shadow:0 0 60px #8b3bb533}button{background:#8d42c8;color:white;border:0;border-radius:9px;padding:13px 22px;font-weight:bold;font-size:16px;cursor:pointer}#end{display:none;pointer-events:auto;position:fixed;inset:0;place-items:center;background:#05040aeb;text-align:center;padding:20px}#cross{position:absolute;left:50%;top:50%;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);opacity:.7}
+</style></head><body>
+<div id="hud"><div id="top"><div id="title">VASU HORROR HOUSE</div><div id="task">Find the key: 0 / 1</div></div><div id="cross"></div><div id="hint">WASD move · Mouse look · E interact · Esc pause</div></div>
+<div id="start"><div id="panel"><h1>👻 VASU HORROR HOUSE</h1><p>Explore the abandoned bungalow. Find the front-door key and get out.</p><p>WASD to move · Mouse to look · E to interact</p><button id="play">ENTER THE HOUSE</button></div></div>
+<div id="end"><div id="panel"><h1 id="endTitle">YOU ESCAPED!</h1><p id="endText">You found the way out.</p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080711);scene.fog=new THREE.Fog(0x080711,13,42);
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9a8ab8,0x17101c,1.1));
+const lamp=new THREE.PointLight(0xffd49a,32,13);lamp.position.set(0,3.4,0);lamp.castShadow=true;scene.add(lamp);
+function mat(c,r=.85){return new THREE.MeshStandardMaterial({color:c,roughness:r})}
+const wall=mat(0x75666d),floor=mat(0x42343a),wood=mat(0x513323),dark=mat(0x211923),cloth=mat(0x51415c),white=mat(0xb7a9a0);
+function box(x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+box(0,-.15,0,18,.3,18,floor);
+box(0,3.1,-9,18,6,.3,wall);box(-9,3.1,0,.3,6,18,wall);box(9,3.1,0,.3,6,18,wall);box(0,3.1,9,18,6,.3,wall);box(0,6,0,18,.25,18,dark);
+// room dividers leave door openings
+box(-3,1.5,-4,.22,3,8,wall);box(3,1.5,-4,.22,3,8,wall);box(0,1.5,2,6,.22,0.22,wall);box(-6,1.5,3,6,.22,0.22,wall);
+function furniture(x,z,w,h,d,m){box(x,.15+h/2,z,w,h,d,m)}
+// living room sofa, cushions and coffee table
+furniture(-5,6,3.2,.8,1.1,cloth);box(-5,6.62,6,3.2,.5,.25,wood);for(let x of [-5.9,-5,-4.1])box(x,.85,5.65,.75,.55,.75,mat(0x75617e));
+furniture(-5,3.7,1.8,.35,1,wood);box(-5,0.55,3.7,1.8,.08,1,white);
+// bedroom bed, pillows, wardrobe
+furniture(5,-6,2.8,.45,3,wood);box(5,.55,-7.1,2.7,.16,.75,mat(0xaaa2aa));box(4.35,.83,-7.85,.8,.2,.45,white);box(5.65,.83,-7.85,.8,.2,.45,white);
+furniture(7,-3.5,1.1,2.6,1.2,wood);for(let i=0;i<3;i++)box(7.57,1+i*.7,-3.5,.04,.03,1,white);
+// kitchen counters and dining
+furniture(-6,-5,3.5,1,1,mat(0x514b4d));furniture(-6,-7,2.7,.8,.8,wood);
+furniture(-1,-6,2.5,.8,1.4,wood);for(let x of [-2.2,-.9])for(let z of [-6.7,-5.3]){box(x,.55,z,.45,.7,.45,wood)}
+// wall pictures
+for(const [x,z] of [[-8.78,5],[8.78,-5],[-5,-8.78],[5,8.78]]){const p=box(x,2.5,z,.08,1.2,1.5,wood);const q=box(x*1.001,2.5,z*1.001,.1,.9,1.15,mat(0x30243b));}
+for(const [x,z] of [[0,0],[-5,5],[5,-5]]){const l=new THREE.PointLight(0xffc78b,13,8);l.position.set(x,4.8,z);scene.add(l);box(x,5.75,z,.5,.12,.5,mat(0xe4c48b));}
+// front door
+const door=box(0,1.5,8.78,1.8,3,.18,mat(0x3a2118));box(.62,1.5,8.65,.08,.08,.08,mat(0xe2c56b));
+const key= new THREE.Mesh(new THREE.TorusGeometry(.18,.045,8,20),mat(0xffd34e));key.position.set(-5,.85,3.7);scene.add(key);const keyStem=box(-4.75,.85,3.7,.35,.06,.06,mat(0xffd34e));
+let hasKey=false,won=false;const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.15,4,8),new THREE.MeshStandardMaterial({color:0x17101e,transparent:true,opacity:.88}));body.position.y=1.05;ghost.add(body);for(const x of [-.16,.16]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xff263e}));eye.position.set(x,1.45,-.36);ghost.add(eye)}ghost.position.set(5,0,-1);scene.add(ghost);
+let yaw=0,pitch=0,keys={},started=false;const start=document.getElementById('start'),hint=document.getElementById('hint'),task=document.getElementById('task');
+document.getElementById('play').onclick=()=>{started=true;start.style.display='none';renderer.domElement.requestPointerLock?.()};
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==renderer.domElement&&started&&!won){hint.textContent='Paused · Click the game to continue';}});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.3,Math.min(1.3,pitch));}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact()});document.addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{if(started&&!won)renderer.domElement.requestPointerLock?.()});
+function interact(){const dx=camera.position.x, dz=camera.position.z;if(!hasKey&&Math.hypot(dx+5,dz-3.7)<2){hasKey=true;scene.remove(key,keyStem);task.textContent='Key found! Go to the front door';hint.textContent='You found the key. Reach the front door and press E.'}else if(Math.hypot(dx,dz-8)<2){if(hasKey){won=true;document.exitPointerLock?.();document.getElementById('endTitle').textContent='YOU ESCAPED!';document.getElementById('endText').textContent='You escaped the bungalow.';document.getElementById('end').style.display='grid'}else hint.textContent='The door is locked. Find the key first.'}}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+if(started&&!won&&document.pointerLockElement===renderer.domElement){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(keys.KeyD||keys.ArrowRight)move.add(right);if(move.lengthSq())move.normalize().multiplyScalar(dt*3.5);camera.position.x=clamp(camera.position.x+move.x,-8.2,8.2);camera.position.z=clamp(camera.position.z+move.z,-8.2,8.2);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
+const dir=new THREE.Vector3(camera.position.x-ghost.position.x,0,camera.position.z-ghost.position.z);if(dir.length()>1.4){dir.normalize();ghost.position.addScaledVector(dir,dt*.85)}if(dir.length()<1.1){document.exitPointerLock?.();document.getElementById('endTitle').textContent='THE GHOST FOUND YOU';document.getElementById('endText').textContent='Try another route and find the key.';document.getElementById('end').style.display='grid';won=true}
+}else if(started&&!won){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
