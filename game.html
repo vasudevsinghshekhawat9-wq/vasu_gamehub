@@ -16,8 +16,8 @@ const lamp=new THREE.PointLight(0xffd49a,32,13);lamp.position.set(0,3.4,0);lamp.
 function mat(c,r=.85){return new THREE.MeshStandardMaterial({color:c,roughness:r})}
 const wall=mat(0x75666d),floor=mat(0x42343a),wood=mat(0x513323),dark=mat(0x211923),cloth=mat(0x51415c),white=mat(0xb7a9a0);
 function box(x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-box(0,-.15,0,24,.3,24,floor);
-box(0,3.1,-12,24,6,.3,wall);box(-12,3.1,0,.3,6,24,wall);box(12,3.1,0,.3,6,24,wall);box(0,3.1,12,24,6,.3,wall);box(0,6,0,24,.25,24,dark);
+box(0,-.15,0,32,.3,32,floor);
+box(0,3.1,-16,32,6,.3,wall);box(-16,3.1,0,.3,6,32,wall);box(16,3.1,0,.3,6,32,wall);box(0,3.1,16,32,6,.3,wall);box(0,6,0,32,.25,32,dark);
 // room dividers leave door openings
 box(-3,1.5,-4,.22,3,8,wall);box(3,1.5,-4,.22,3,8,wall);box(0,1.5,2,6,.22,0.22,wall);box(-6,1.5,3,6,.22,0.22,wall);
 function furniture(x,z,w,h,d,m){box(x,.15+h/2,z,w,h,d,m)}
@@ -33,10 +33,23 @@ furniture(-1,-6,2.5,.8,1.4,wood);for(let x of [-2.2,-.9])for(let z of [-6.7,-5.3
 // wall pictures
 for(const [x,z] of [[-8.78,5],[8.78,-5],[-5,-8.78],[5,8.78]]){const p=box(x,2.5,z,.08,1.2,1.5,wood);const q=box(x*1.001,2.5,z*1.001,.1,.9,1.15,mat(0x30243b));}
 for(const [x,z] of [[0,0],[-5,5],[5,-5]]){const l=new THREE.PointLight(0xffc78b,13,8);l.position.set(x,4.8,z);scene.add(l);box(x,5.75,z,.5,.12,.5,mat(0xe4c48b));}
+// Extra wings: a long corridor, study, storage room and a staircase to make the manor feel larger.
+box(-8,1.5,-8,.22,3,9,wall);box(8,1.5,7,.22,3,9,wall);
+box(-12,1.5,1,7,.22,.22,wall);box(12,1.5,-2,7,.22,.22,wall);
+// Staircase with visible wooden steps and rails (decorative upper-floor access).
+for(let i=0;i<9;i++){const step=box(9+i*.48,.18+i*.22,2.8,.9,.36,3,wood);step.position.x=9+i*.48;step.position.y=.18+i*.22;step.position.z=2.8-i*.18;}
+box(11,1.5,1.9,.12,2.7,4.2,mat(0x30202a));box(13,1.5,1.9,.12,2.7,4.2,mat(0x30202a));
+// Study desk, old book shelves and a tall grandfather clock.
+furniture(-11,-8,3.2,.85,1.2,wood);for(let i=0;i<5;i++)box(-14.7,1+i*.72,-10,.35,.55,2.6,mat(i%2?0x382333:0x60402b));
+box(-10,1.4,-13,.8,2.8,.45,wood);box(-10,1.6,-12.72,.42,.7,.08,mat(0x17131a));
+// Abandoned storage crates and a broken-looking chandelier.
+for(let i=0;i<5;i++){const crate=box(11+(i%2)*1.3,.55,-10+Math.floor(i/2)*1.4,1.1,1.1,1.1,wood);crate.rotation.y=i*.23;}
+const chain=box(4,5.2,4,.06,1.3,.06,mat(0x16121b));const chandelier=box(4,4.5,4,1.5,.16,1.5,mat(0x29202c));
+for(const [x,z] of [[-12,10],[12,10],[-12,-12],[12,-12],[0,-13]]){const glow=new THREE.PointLight(0x8d477e,5,7);glow.position.set(x,3.8,z);scene.add(glow);box(x,5.7,z,.35,.12,.35,mat(0x322238));}
 // front door
-const door=box(0,1.5,11.78,1.8,3,.18,mat(0x3a2118));box(.62,1.5,11.65,.08,.08,.08,mat(0xe2c56b));
+const door=box(0,1.5,15.78,1.8,3,.18,mat(0x24131b));box(.62,1.5,15.65,.08,.08,.08,mat(0xe2c56b));
 const key= new THREE.Mesh(new THREE.TorusGeometry(.18,.045,8,20),mat(0xffd34e));key.position.set(-5,.85,3.7);scene.add(key);const keyStem=box(-4.75,.85,3.7,.35,.06,.06,mat(0xffd34e));
-let hasKey=false,won=false;const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.15,4,8),new THREE.MeshStandardMaterial({color:0x17101e,transparent:true,opacity:.88}));body.position.y=1.05;ghost.add(body);for(const x of [-.16,.16]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xff263e}));eye.position.set(x,1.45,-.36);ghost.add(eye)}ghost.position.set(7,0,-7);scene.add(ghost);
+let hasKey=false,won=false;const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.15,4,8),new THREE.MeshStandardMaterial({color:0x17101e,transparent:true,opacity:.88}));body.position.y=1.05;ghost.add(body);for(const x of [-.16,.16]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xff263e}));eye.position.set(x,1.45,-.36);ghost.add(eye)}ghost.scale.set(1.25,1.3,1.25);ghost.position.set(12,0,-12);scene.add(ghost);
 let yaw=0,pitch=0,keys={},started=false,gameStartTime=0;let lookSensitivity=5;const lookSpeed=document.getElementById('lookSpeed'),lookValue=document.getElementById('lookValue');lookSpeed.addEventListener('input',()=>{lookSensitivity=Number(lookSpeed.value);lookValue.textContent=lookSpeed.value});const start=document.getElementById('start'),hint=document.getElementById('hint'),task=document.getElementById('task');
 
 let audioCtx=null,audioMaster=null,ambientTimer=null,ghostWarningAt=0;
@@ -74,11 +87,11 @@ renderer.domElement.addEventListener('touchmove',e=>{if(!started||won)return;e.p
 function releaseTouch(e){for(const t of e.changedTouches){if(t.identifier===moveId){moveId=null;keys._mx=0;keys._my=0;}if(t.identifier===lookId)lookId=null;}}
 renderer.domElement.addEventListener('touchend',releaseTouch);renderer.domElement.addEventListener('touchcancel',releaseTouch);
 renderer.domElement.addEventListener('dblclick',()=>{if(started&&!won)interact()});
-function interact(){const dx=camera.position.x, dz=camera.position.z;if(!hasKey&&Math.hypot(dx+5,dz-3.7)<2){hasKey=true;scene.remove(key,keyStem);task.textContent='Key found! Go to the front door';hint.textContent='You found the key. Reach the front door and press E.'}else if(Math.hypot(dx,dz-8)<2){if(hasKey){won=true;document.exitPointerLock?.();document.getElementById('endTitle').textContent='YOU ESCAPED!';document.getElementById('endText').textContent='You escaped the bungalow.';document.getElementById('end').style.display='grid'}else hint.textContent='The door is locked. Find the key first.'}}
+function interact(){const dx=camera.position.x, dz=camera.position.z;if(!hasKey&&Math.hypot(dx+5,dz-3.7)<2){hasKey=true;scene.remove(key,keyStem);task.textContent='Key found! Go to the front door';hint.textContent='You found the key. Reach the front door and press E.'}else if(Math.hypot(dx,dz-15.78)<2){if(hasKey){won=true;document.exitPointerLock?.();document.getElementById('endTitle').textContent='YOU ESCAPED!';document.getElementById('endText').textContent='You escaped the bungalow.';document.getElementById('end').style.display='grid'}else hint.textContent='The door is locked. Find the key first.'}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
-if(started&&!won&&(document.pointerLockElement===renderer.domElement||moveId!==null||lookId!==null||('ontouchstart' in window))){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(keys.KeyD||keys.ArrowRight)move.add(right);if(moveId!==null){move.addScaledVector(forward,-(keys._my||0));move.addScaledVector(right,keys._mx||0)}if(move.lengthSq())move.normalize().multiplyScalar(dt*3.5);camera.position.x=clamp(camera.position.x+move.x,-11.2,11.2);camera.position.z=clamp(camera.position.z+move.z,-11.2,11.2);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
-const elapsed=now-gameStartTime;const dir=new THREE.Vector3(camera.position.x-ghost.position.x,0,camera.position.z-ghost.position.z);if(dir.length()<4.5&&now-ghostWarningAt>9000){playGhostWarning();ghostWarningAt=now;}if(elapsed>12000&&dir.length()>1.4){dir.normalize();ghost.position.addScaledVector(dir,dt*.42)}if(elapsed>30000&&dir.length()<1.1){document.exitPointerLock?.();document.getElementById('endTitle').textContent='THE GHOST FOUND YOU';document.getElementById('endText').textContent='Try another route and find the key.';document.getElementById('end').style.display='grid';won=true}
+if(started&&!won&&(document.pointerLockElement===renderer.domElement||moveId!==null||lookId!==null||('ontouchstart' in window))){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(keys.KeyD||keys.ArrowRight)move.add(right);if(moveId!==null){move.addScaledVector(forward,-(keys._my||0));move.addScaledVector(right,keys._mx||0)}if(move.lengthSq())move.normalize().multiplyScalar(dt*3.5);camera.position.x=clamp(camera.position.x+move.x,-15.2,15.2);camera.position.z=clamp(camera.position.z+move.z,-15.2,15.2);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
+const elapsed=now-gameStartTime;const dir=new THREE.Vector3(camera.position.x-ghost.position.x,0,camera.position.z-ghost.position.z);if(dir.length()<4.5){ghostWarningAt=now;}if(elapsed>12000&&dir.length()>1.4){dir.normalize();ghost.position.addScaledVector(dir,dt*.42)}if(elapsed>30000&&dir.length()<1.1){document.exitPointerLock?.();document.getElementById('endTitle').textContent='THE GHOST FOUND YOU';document.getElementById('endText').textContent='Try another route and find the key.';document.getElementById('end').style.display='grid';won=true}
 }else if(started&&!won){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
 renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
