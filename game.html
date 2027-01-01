@@ -40,30 +40,26 @@ let hasKey=false,won=false;const ghost=new THREE.Group();const body=new THREE.Me
 let yaw=0,pitch=0,keys={},started=false,gameStartTime=0;const start=document.getElementById('start'),hint=document.getElementById('hint'),task=document.getElementById('task');
 
 let audioCtx=null,audioMaster=null,ambientTimer=null,ghostWarningAt=0;
-function playGhostWarning(){
- if(!audioCtx||audioCtx.state!=='running'||!audioMaster)return;
- const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
- osc.type='sawtooth';osc.frequency.setValueAtTime(240,now);osc.frequency.exponentialRampToValueAtTime(65,now+4.8);
- filter.type='lowpass';filter.frequency.value=900;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.48,now+.2);gain.gain.exponentialRampToValueAtTime(.0001,now+5);
- osc.connect(filter);filter.connect(gain);gain.connect(audioMaster);osc.start(now);osc.stop(now+5);
-}
 async function startHauntedAudio(){
  const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC){hint.textContent='Audio supported nahi hai. Chrome browser use karo.';return;}
+ if(!AC){hint.textContent='This browser does not support audio.';return;}
  if(!audioCtx){
-  audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=.9;audioMaster.connect(audioCtx.destination);
-  // Audible layered horror drone
-  [55,82.4,110].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===2?'triangle':'sawtooth';o.frequency.value=freq;g.gain.value=[.20,.12,.07][i];o.connect(g);g.connect(audioMaster);o.start();});
-  // Audible repeating eerie melody, not just low bass
+  audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=.8;audioMaster.connect(audioCtx.destination);
+  // Only the horror melody; no extra drone, beep, or ghost sound effect
   const notes=[220,261.63,196,233.08,174.61,220,146.83,196];
   let noteIndex=0;
-  const playMelodyNote=()=>{if(!audioCtx||audioCtx.state!=='running')return;const t=audioCtx.currentTime;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(notes[noteIndex%notes.length],t);lp.type='lowpass';lp.frequency.value=1100;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.24,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);o.connect(lp);lp.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+1.1);noteIndex++;};
+  const playMelodyNote=()=>{
+   if(!audioCtx||audioCtx.state!=='running')return;
+   const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();
+   o.type='triangle';o.frequency.setValueAtTime(notes[noteIndex%notes.length],t);
+   lp.type='lowpass';lp.frequency.value=1100;
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.24,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);
+   o.connect(lp);lp.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+1.1);noteIndex++;
+  };
   playMelodyNote();ambientTimer=setInterval(playMelodyNote,1250);
  }
- try{
-  await audioCtx.resume();
-  hint.textContent='SOUND ON · WASD move · E interact';
- }catch(e){hint.textContent='Browser sound blocked. Tab/site ko unmute karo.';}
+ try{await audioCtx.resume();hint.textContent='Horror music ON · WASD move · E interact';}
+ catch(e){hint.textContent='Browser sound blocked. Unmute this site.';}
 }
 document.getElementById('play').onclick=async()=>{await startHauntedAudio();started=true;gameStartTime=performance.now();start.style.display='none';renderer.domElement.requestPointerLock?.()};
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==renderer.domElement&&started&&!won){hint.textContent='Paused · Click the game to continue';}});
