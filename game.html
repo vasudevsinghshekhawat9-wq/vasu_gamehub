@@ -48,17 +48,19 @@ function playGhostWarning(){
  filter.type='lowpass';filter.frequency.value=520;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.35,now+.25);gain.gain.exponentialRampToValueAtTime(.0001,now+5);
  osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+5);
 }
-function startHauntedAudio(){
- if(audioCtx)return;
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- audioCtx=new AC();audioCtx.resume();const master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination);
+async function startHauntedAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){hint.textContent='This browser does not support game audio.';return;}
+ if(!audioCtx){audioCtx=new AC();const master=audioCtx.createGain();master.gain.value=.78;master.connect(audioCtx.destination);
  const drone=audioCtx.createOscillator(),droneGain=audioCtx.createGain();drone.type='sawtooth';drone.frequency.value=47;droneGain.gain.value=.22;drone.connect(droneGain);droneGain.connect(master);drone.start();
  const low=audioCtx.createOscillator(),lowGain=audioCtx.createGain();low.type='sine';low.frequency.value=55;lowGain.gain.value=.25;low.connect(lowGain);lowGain.connect(master);low.start();
  const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=700;const wind=audioCtx.createBufferSource();const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.22;wind.buffer=buffer;wind.loop=true;const windGain=audioCtx.createGain();windGain.gain.value=.22;wind.connect(filter);filter.connect(windGain);windGain.connect(master);wind.start();
- ambientTimer=setInterval(()=>{if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime([110,146.8,164.8,98][Math.floor(Math.random()*4)],audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(48,audioCtx.currentTime+2.4);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.20,audioCtx.currentTime+.25);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.5);o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+2.6)},4300);
+ ambientTimer=setInterval(()=>{if(!audioCtx||audioCtx.state!=='running')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime([110,146.8,164.8,98][Math.floor(Math.random()*4)],audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(48,audioCtx.currentTime+2.4);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.20,audioCtx.currentTime+.25);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.5);o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+2.6)},4300);
+ }
+ try{await audioCtx.resume();hint.textContent='Sound ON · WASD move · E interact';}catch(e){hint.textContent='Sound blocked by browser. Allow sound for this site.';}
 }
 
-document.getElementById('play').onclick=()=>{startHauntedAudio();started=true;gameStartTime=performance.now();start.style.display='none';renderer.domElement.requestPointerLock?.()};
+
+document.getElementById('play').onclick=async()=>{await startHauntedAudio();started=true;gameStartTime=performance.now();start.style.display='none';renderer.domElement.requestPointerLock?.()};
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==renderer.domElement&&started&&!won){hint.textContent='Paused · Click the game to continue';}});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.3,Math.min(1.3,pitch));}});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact()});document.addEventListener('keyup',e=>keys[e.code]=false);
