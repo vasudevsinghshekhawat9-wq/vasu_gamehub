@@ -54,8 +54,11 @@ async function startHauntedAudio(){
   audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=.9;audioMaster.connect(audioCtx.destination);
   // Audible layered horror drone
   [55,82.4,110].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===2?'triangle':'sawtooth';o.frequency.value=freq;g.gain.value=[.20,.12,.07][i];o.connect(g);g.connect(audioMaster);o.start();});
-  // Slow eerie notes
-  ambientTimer=setInterval(()=>{if(!audioCtx||audioCtx.state!=='running')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime([146.8,164.8,123.5,98][Math.floor(Math.random()*4)],audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(73,audioCtx.currentTime+2.2);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.20,audioCtx.currentTime+.2);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.4);o.connect(g);g.connect(audioMaster);o.start();o.stop(audioCtx.currentTime+2.5);},3200);
+  // Audible repeating eerie melody, not just low bass
+  const notes=[220,261.63,196,233.08,174.61,220,146.83,196];
+  let noteIndex=0;
+  const playMelodyNote=()=>{if(!audioCtx||audioCtx.state!=='running')return;const t=audioCtx.currentTime;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(notes[noteIndex%notes.length],t);lp.type='lowpass';lp.frequency.value=1100;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.24,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);o.connect(lp);lp.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+1.1);noteIndex++;};
+  playMelodyNote();ambientTimer=setInterval(playMelodyNote,1250);
  }
  try{
   await audioCtx.resume();
