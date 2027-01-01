@@ -5,55 +5,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VASU GAMEHUB</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#090711;color:#fff;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
+body{background:#090711;color:white;font-family:Arial,sans-serif;min-height:100vh}
 :root{--purple:#9b4dff;--muted:#aaa1b9}
 header{
- height:70px;padding:0 6%;
- display:flex;align-items:center;justify-content:space-between;
- background:#100d1b;border-bottom:1px solid #302044;
- position:sticky;top:0;z-index:5;
+height:70px;padding:0 6%;display:flex;align-items:center;
+justify-content:space-between;background:#100d1b;
+border-bottom:1px solid #302044;position:sticky;top:0;z-index:5
 }
 .logo{font-size:23px;font-weight:900;color:#c18aff}
 .logo span{color:white}
-.header-btn{
- background:#211633;color:#d5b2ff;
- border:1px solid #7542a7;padding:10px 15px;
- border-radius:9px;cursor:pointer;
-}
+.header-btn{background:#211633;color:#d5b2ff;border:1px solid #7542a7;padding:10px 15px;border-radius:9px;cursor:pointer}
 .container{max-width:1100px;margin:auto;padding:25px 18px}
 .hidden{display:none!important}
 .loginbox{
- width:min(420px,92%);margin:65px auto;
- background:#171123;border:1px solid #563078;
- border-radius:18px;padding:28px;text-align:center;
- box-shadow:0 10px 40px #7130a522;
+width:min(420px,92%);margin:45px auto;background:#171123;
+border:1px solid #563078;border-radius:18px;padding:25px;
+text-align:center;box-shadow:0 10px 40px #7130a522
 }
 .loginbox h1{color:#c18aff;margin-bottom:8px}
-.loginbox p{color:var(--muted);margin-bottom:18px}
+.loginbox p{color:var(--muted);margin-bottom:15px}
 input{
- width:100%;padding:14px;margin:8px 0;
- background:#0e0b17;border:1px solid #443052;
- border-radius:9px;color:white;outline:none;
+width:100%;padding:14px;margin:8px 0;background:#0e0b17;
+border:1px solid #443052;border-radius:9px;color:white;outline:none
 }
 input:focus{border-color:#b36cff}
 .btn{
- background:linear-gradient(100deg,#782de0,#b14dff);
- color:white;border:0;padding:13px;
- border-radius:9px;font-weight:bold;cursor:pointer;
- width:100%;margin-top:10px;
+background:linear-gradient(100deg,#782de0,#b14dff);
+color:white;border:0;padding:13px;border-radius:9px;
+font-weight:bold;cursor:pointer;width:100%;margin-top:10px
 }
 .secondary{background:#292039;color:#d9baff}
 .small{font-size:13px;color:#bda7d4;cursor:pointer;margin-top:16px}
+.message{font-size:13px;margin-top:12px;color:#c18aff;line-height:1.5}
 .hero{
- background:linear-gradient(120deg,#29113d,#120d25 65%,#32104a);
- padding:35px 25px;border:1px solid #593078;
- border-radius:17px;margin-bottom:25px;
+background:linear-gradient(120deg,#29113d,#120d25 65%,#32104a);
+padding:35px 25px;border:1px solid #593078;border-radius:17px;margin-bottom:25px
 }
 .hero h1{font-size:30px;margin-bottom:12px}
 .hero p{color:#d4b9e8;line-height:1.5}
@@ -61,62 +50,68 @@ input:focus{border-color:#b36cff}
 .search{margin-bottom:18px}
 .tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}
 .tabs button{
- white-space:nowrap;padding:10px 17px;
- background:#1a1427;color:#cdb5e7;
- border:1px solid #47305f;border-radius:20px;cursor:pointer;
+white-space:nowrap;padding:10px 17px;background:#1a1427;
+color:#cdb5e7;border:1px solid #47305f;border-radius:20px;cursor:pointer
 }
 .tabs button.active{background:#8436cf;color:white}
 .empty{
- border:1px dashed #61437a;padding:45px 15px;
- border-radius:14px;text-align:center;color:#c8b6da;
- background:#130f1e;
+border:1px dashed #61437a;padding:45px 15px;border-radius:14px;
+text-align:center;color:#c8b6da;background:#130f1e
 }
 .empty .symbol{font-size:42px;margin-bottom:12px}
 .page{display:none}
 .page.active{display:block}
 .bottom{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:#120e1c;border-top:1px solid #3a2750;
- padding:10px 2px;z-index:6;
+position:fixed;bottom:0;left:0;right:0;display:flex;
+justify-content:space-around;background:#120e1c;
+border-top:1px solid #3a2750;padding:10px 2px;z-index:6
 }
 .bottom button{
- background:none;border:0;color:#aa9bbd;
- font-size:11px;cursor:pointer;
- display:flex;flex-direction:column;align-items:center;gap:5px;
+background:none;border:0;color:#aa9bbd;font-size:11px;cursor:pointer;
+display:flex;flex-direction:column;align-items:center;gap:5px
 }
 .bottom button b{font-size:19px}
 .bottom button.active{color:#c17aff}
 .content-bottom{padding-bottom:85px}
-.info{
- padding:18px;background:#191326;
- border:1px solid #453056;border-radius:12px;margin-top:15px;
-}
+.info{padding:18px;background:#191326;border:1px solid #453056;border-radius:12px;margin-top:15px}
 footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
 @media(min-width:700px){
- .bottom{max-width:700px;margin:auto;border-radius:14px 14px 0 0}
+.bottom{max-width:700px;margin:auto;border-radius:14px 14px 0 0}
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">VASU<span>_GAMEHUB</span></div>
- <button class="header-btn" id="topLogin" onclick="showLogin()">LOGIN</button>
+ <button class="header-btn hidden" id="topLogin" onclick="showLogin()">LOGIN</button>
 </header>
 
 <!-- LOGIN -->
 <section id="loginScreen" class="loginbox">
  <h1>🎮 Welcome Gamer</h1>
  <p>Login to your VASU GAMEHUB account</p>
+
  <input id="loginEmail" type="email" placeholder="Email address">
  <input id="loginPass" type="password" placeholder="Password">
- <button class="btn" onclick="previewLogin()">LOGIN</button>
+ <button class="btn" id="emailLoginBtn" onclick="emailLogin()">LOGIN</button>
+
+ <button class="btn secondary" onclick="googleLogin()">🌐 Continue with Google</button>
+
+ <div style="margin:18px 0;color:#aaa">OR PHONE LOGIN</div>
+ <input id="phoneNumber" type="tel" placeholder="+91 Mobile Number">
+ <div id="recaptcha-container"></div>
+ <button class="btn secondary" onclick="sendOTP()">SEND OTP</button>
+
+ <div id="otpArea" class="hidden">
+  <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter OTP">
+  <button class="btn" onclick="verifyOTP()">VERIFY OTP</button>
+ </div>
+
  <div class="small" onclick="showForgot()">Forgot Password?</div>
  <div class="small" onclick="showRegister()">New here? Create Account</div>
- <p style="font-size:11px;margin-top:20px">
- Demo preview only. Real account login will be connected later.
- </p>
+ <p id="loginMessage" class="message"></p>
 </section>
 
 <!-- REGISTER -->
@@ -125,11 +120,10 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
  <p>Join VASU GAMEHUB</p>
  <input id="regName" placeholder="Your name">
  <input id="regEmail" type="email" placeholder="Email address">
- <input id="regPhone" type="tel" placeholder="Mobile number">
- <input id="regPass" type="password" placeholder="Create password">
- <button class="btn" onclick="registerPreview()">REGISTER</button>
+ <input id="regPass" type="password" placeholder="Create password (6+ characters)">
+ <button class="btn" onclick="registerUser()">REGISTER</button>
  <div class="small" onclick="showLogin()">Already have an account? Login</div>
- <p id="regMessage" style="margin-top:12px"></p>
+ <p id="regMessage" class="message"></p>
 </section>
 
 <!-- FORGOT PASSWORD -->
@@ -137,8 +131,9 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
  <h1>Reset Password</h1>
  <p>Enter your registered email address.</p>
  <input type="email" placeholder="Email address" id="forgotEmail">
- <button class="btn" onclick="alert('Password reset will be available after authentication setup.')">CONTINUE</button>
+ <button class="btn" onclick="resetPassword()">SEND RESET EMAIL</button>
  <div class="small" onclick="showLogin()">Back to Login</div>
+ <p id="forgotMessage" class="message"></p>
 </section>
 
 <!-- MAIN WEBSITE -->
@@ -150,8 +145,7 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
    <p>Your gaming world starts here. Discover new adventures and explore your favourite games.</p>
   </div>
 
-  <input class="search" id="searchBox"
-   placeholder="🔍 Search games..." oninput="searchGames()">
+  <input class="search" id="searchBox" placeholder="🔍 Search games..." oninput="searchGames()">
 
   <h3 class="section-title">Explore Categories</h3>
   <div class="tabs">
@@ -204,10 +198,11 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
  <section id="profile" class="page">
   <h2>👤 My Profile</h2>
   <div class="info">
-   <h3>Gamer Account</h3>
-   <p style="color:#aaa;margin-top:10px">VASU GAMEHUB Member</p>
+   <h3 id="profileName">Gamer Account</h3>
+   <p id="profileEmail" style="color:#aaa;margin-top:10px"></p>
+   <p id="profilePhone" style="color:#aaa;margin-top:8px"></p>
   </div>
-  <button class="btn" onclick="showLogin()">LOGOUT</button>
+  <button class="btn" onclick="logout()">LOGOUT</button>
  </section>
 
  <section id="settings" class="page">
@@ -220,7 +215,6 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
  <footer>© 2027 VASU_GAMEHUB | All Rights Reserved</footer>
 </main>
 
-<!-- BOTTOM NAVIGATION -->
 <nav class="bottom hidden" id="navigation">
  <button class="active" onclick="openPage('home',this)"><b>⌂</b>Home</button>
  <button onclick="openPage('games',this)"><b>🎮</b>Games</button>
@@ -230,63 +224,219 @@ footer{text-align:center;color:#766b83;padding:25px;font-size:12px}
  <button onclick="openPage('settings',this)"><b>⚙️</b>Settings</button>
 </nav>
 
-<script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ GoogleAuthProvider,
+ signInWithPopup,
+ sendPasswordResetEmail,
+ signOut,
+ onAuthStateChanged,
+ RecaptchaVerifier,
+ signInWithPhoneNumber,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCg5oHmchbHhHEfKfE-AQ8p1tzpL3SD0pw",
+ authDomain: "vasu-gamehub.firebaseapp.com",
+ projectId: "vasu-gamehub",
+ storageBucket: "vasu-gamehub.firebasestorage.app",
+ messagingSenderId: "23836275152",
+ appId: "1:23836275152:web:48a2b45b24b94e1634c9d5",
+ measurementId: "G-7FNS480M6D"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+const $ = id => document.getElementById(id);
+
+function message(id,text){
+ $(id).textContent=text;
+}
+
 function hideScreens(){
  ['loginScreen','registerScreen','forgotScreen','mainWebsite','navigation']
- .forEach(id=>document.getElementById(id).classList.add('hidden'));
+ .forEach(id=>$(id).classList.add('hidden'));
 }
-function showLogin(){
+
+window.showLogin=()=>{
  hideScreens();
- document.getElementById('loginScreen').classList.remove('hidden');
- document.getElementById('topLogin').classList.remove('hidden');
-}
-function showRegister(){
+ $('loginScreen').classList.remove('hidden');
+ $('topLogin').classList.add('hidden');
+};
+
+window.showRegister=()=>{
  hideScreens();
- document.getElementById('registerScreen').classList.remove('hidden');
-}
-function showForgot(){
+ $('registerScreen').classList.remove('hidden');
+};
+
+window.showForgot=()=>{
  hideScreens();
- document.getElementById('forgotScreen').classList.remove('hidden');
+ $('forgotScreen').classList.remove('hidden');
+};
+
+function enterWebsite(user){
+ hideScreens();
+ $('mainWebsite').classList.remove('hidden');
+ $('navigation').classList.remove('hidden');
+ $('topLogin').classList.add('hidden');
+
+ $('profileName').textContent=user.displayName || "VASU GAMEHUB Member";
+ $('profileEmail').textContent=user.email || "Phone account";
+ $('profilePhone').textContent=user.phoneNumber || "";
+
+ openPage('home',document.querySelector('.bottom button'));
 }
-function registerPreview(){
- const name=document.getElementById('regName').value.trim();
- const email=document.getElementById('regEmail').value.trim();
- const phone=document.getElementById('regPhone').value.trim();
- const pass=document.getElementById('regPass').value;
- const msg=document.getElementById('regMessage');
- if(!name||!email||!phone||!pass){
-  msg.textContent='Please fill all fields.';
-  return;
- }
- msg.textContent='Registration requires secure backend setup.';
-}
-function previewLogin(){
- const email=document.getElementById('loginEmail').value.trim();
- const pass=document.getElementById('loginPass').value;
+
+window.emailLogin=async()=>{
+ const email=$('loginEmail').value.trim();
+ const pass=$('loginPass').value;
+
  if(!email||!pass){
-  alert('Please enter email and password.');
+  message('loginMessage','Please enter email and password.');
   return;
  }
- // UI preview only. This does not authenticate an account.
- hideScreens();
- document.getElementById('mainWebsite').classList.remove('hidden');
- document.getElementById('navigation').classList.remove('hidden');
- document.getElementById('topLogin').classList.add('hidden');
+
+ try{
+  await signInWithEmailAndPassword(auth,email,pass);
+ }catch(e){
+  message('loginMessage',e.message);
+ }
+};
+
+window.registerUser=async()=>{
+ const name=$('regName').value.trim();
+ const email=$('regEmail').value.trim();
+ const pass=$('regPass').value;
+
+ if(!name||!email||pass.length<6){
+  message('regMessage','Enter your name, valid email and a password of at least 6 characters.');
+  return;
+ }
+
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,pass);
+  await updateProfile(result.user,{displayName:name});
+  message('regMessage','Account created successfully!');
+ }catch(e){
+  message('regMessage',e.message);
+ }
+};
+
+window.googleLogin=async()=>{
+ try{
+  const provider=new GoogleAuthProvider();
+  await signInWithPopup(auth,provider);
+ }catch(e){
+  message('loginMessage',e.message);
+ }
+};
+
+window.resetPassword=async()=>{
+ const email=$('forgotEmail').value.trim();
+ if(!email){
+  message('forgotMessage','Enter your email address.');
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message('forgotMessage','Password reset email sent. Check your inbox.');
+ }catch(e){
+  message('forgotMessage',e.message);
+ }
+};
+
+function clearRecaptcha(){
+ if(recaptchaVerifier){
+  recaptchaVerifier.clear();
+  recaptchaVerifier=null;
+ }
 }
-function openPage(id,btn){
+
+window.sendOTP=async()=>{
+ const phone=$('phoneNumber').value.trim();
+
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+  message('loginMessage','Enter number with country code, e.g. +91XXXXXXXXXX');
+  return;
+ }
+
+ try{
+  clearRecaptcha();
+  recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{
+   size:'normal'
+  });
+
+  await recaptchaVerifier.render();
+  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+
+  $('otpArea').classList.remove('hidden');
+  message('loginMessage','OTP sent. Check your phone.');
+ }catch(e){
+  clearRecaptcha();
+  message('loginMessage',e.message);
+ }
+};
+
+window.verifyOTP=async()=>{
+ const otp=$('otpCode').value.trim();
+
+ if(!otp){
+  message('loginMessage','Enter the OTP.');
+  return;
+ }
+
+ try{
+  await confirmationResult.confirm(otp);
+ }catch(e){
+  message('loginMessage','OTP verification failed: '+e.message);
+ }
+};
+
+window.logout=async()=>{
+ try{
+  await signOut(auth);
+ }catch(e){
+  alert(e.message);
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  enterWebsite(user);
+ }else{
+  hideScreens();
+  $('loginScreen').classList.remove('hidden');
+  $('topLogin').classList.remove('hidden');
+ }
+});
+
+window.openPage=(id,btn)=>{
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+ $(id).classList.add('active');
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
  window.scrollTo(0,0);
-}
-function category(btn,type){
+};
+
+window.category=(btn,type)=>{
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
-}
-function searchGames(){
- // Search UI ready; game search will be connected when games are added.
-}
+};
+
+window.searchGames=()=>{};
 </script>
 </body>
 </html>
+
+
