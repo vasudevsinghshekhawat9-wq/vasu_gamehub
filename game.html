@@ -39,7 +39,15 @@ const key= new THREE.Mesh(new THREE.TorusGeometry(.18,.045,8,20),mat(0xffd34e));
 let hasKey=false,won=false;const ghost=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.15,4,8),new THREE.MeshStandardMaterial({color:0x17101e,transparent:true,opacity:.88}));body.position.y=1.05;ghost.add(body);for(const x of [-.16,.16]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xff263e}));eye.position.set(x,1.45,-.36);ghost.add(eye)}ghost.position.set(7,0,-7);scene.add(ghost);
 let yaw=0,pitch=0,keys={},started=false,gameStartTime=0;const start=document.getElementById('start'),hint=document.getElementById('hint'),task=document.getElementById('task');
 
-let audioCtx=null,ambientTimer=null;
+let audioCtx=null,ambientTimer=null,ghostWarningAt=0;
+function playGhostWarning(){
+ if(!audioCtx||audioCtx.state!=='running')return;
+ const now=audioCtx.currentTime,master=audioCtx.createGain();master.gain.value=.7;master.connect(audioCtx.destination);
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ osc.type='sawtooth';osc.frequency.setValueAtTime(180,now);osc.frequency.exponentialRampToValueAtTime(42,now+4.8);
+ filter.type='lowpass';filter.frequency.value=520;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.35,now+.25);gain.gain.exponentialRampToValueAtTime(.0001,now+5);
+ osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+5);
+}
 function startHauntedAudio(){
  if(audioCtx)return;
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -59,7 +67,7 @@ function interact(){const dx=camera.position.x, dz=camera.position.z;if(!hasKey&
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
 if(started&&!won&&document.pointerLockElement===renderer.domElement){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(keys.KeyD||keys.ArrowRight)move.add(right);if(move.lengthSq())move.normalize().multiplyScalar(dt*3.5);camera.position.x=clamp(camera.position.x+move.x,-8.2,8.2);camera.position.z=clamp(camera.position.z+move.z,-8.2,8.2);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
-const elapsed=now-gameStartTime;const dir=new THREE.Vector3(camera.position.x-ghost.position.x,0,camera.position.z-ghost.position.z);if(elapsed>12000&&dir.length()>1.4){dir.normalize();ghost.position.addScaledVector(dir,dt*.42)}if(elapsed>30000&&dir.length()<1.1){document.exitPointerLock?.();document.getElementById('endTitle').textContent='THE GHOST FOUND YOU';document.getElementById('endText').textContent='Try another route and find the key.';document.getElementById('end').style.display='grid';won=true}
+const elapsed=now-gameStartTime;const dir=new THREE.Vector3(camera.position.x-ghost.position.x,0,camera.position.z-ghost.position.z);if(dir.length()<4.5&&now-ghostWarningAt>9000){playGhostWarning();ghostWarningAt=now;}if(elapsed>12000&&dir.length()>1.4){dir.normalize();ghost.position.addScaledVector(dir,dt*.42)}if(elapsed>30000&&dir.length()<1.1){document.exitPointerLock?.();document.getElementById('endTitle').textContent='THE GHOST FOUND YOU';document.getElementById('endText').textContent='Try another route and find the key.';document.getElementById('end').style.display='grid';won=true}
 }else if(started&&!won){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
 renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
